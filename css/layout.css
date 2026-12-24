@@ -1,0 +1,79 @@
+
+/* ==================================================
+   [KERANGKA HALAMAN]
+   Mengatur susunan dasar halaman selain halaman awal.
+   Digunakan pada menu, petunjuk, permainan, dan rapor.
+   ================================================== */
+
+
+/* [CONTAINER HALAMAN] */
+.page-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* [BAGIAN KEPALA HALAMAN] */
+.page-header {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 24px;
+}
+
+
+/* [AREA KONTEN UTAMA] */
+.page-content {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 24px;
+}
+
+
+/* [KELOMPOK KONTEN] */
+.content-section {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 24px;
+}
+
+
+/* [AREA KONTEN DENGAN SUSUNAN BARIS] */
+.content-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+
+/* [AREA KONTEN DENGAN SUSUNAN KOLOM] */
+.content-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+
+/* [BAGIAN KAKI HALAMAN] */
+.page-footer {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 24px;
+}

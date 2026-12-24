@@ -1,0 +1,46 @@
+tekan F12, pilih console, ketik allow paste, paste kode ini!
+
+
+
+
+
+const data = JSON.parse(
+    localStorage.getItem("sakaPutikData") || "{}"
+);
+
+const kunci = localStorage.getItem("sakaPutikActiveStudent");
+
+const siswa = data.students?.[kunci];
+
+const percobaan = (siswa?.missionAttempts || [])
+    .filter(item => Number(item.level) === 1);
+
+const terakhir = percobaan[percobaan.length - 1];
+
+console.table(terakhir?.details || []);
+
+Di Console, jalankan kode ini untuk menampilkan seluruh riwayat percobaan Misi Level 1:
+
+
+const data = JSON.parse(localStorage.getItem("sakaPutikData") || "{}");
+const kunci = localStorage.getItem("sakaPutikActiveStudent");
+const siswa = data.students?.[kunci];
+
+console.log("Nama siswa:", siswa?.nama);
+console.log("Riwayat percobaan Misi:", siswa?.missionAttempts);
+
+waktu:
+
+
+console.table(
+    siswa.missionAttempts.map(item => ({
+        Percobaan: item.attempt,
+        Skor: item.score,
+        "Durasi total (detik)": item.duration,
+        "Jumlah soal": item.details.length,
+        "Waktu selesai": item.completedAt
+    }))
+);
+
+
+

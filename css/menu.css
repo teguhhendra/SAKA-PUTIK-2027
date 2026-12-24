@@ -1,0 +1,314 @@
+
+/* ==================================================
+   [HALAMAN MENU UTAMA]
+   Mengatur tampilan halaman pilihan aktivitas SAKA PUTIK.
+   ================================================== */
+
+
+/* ==================================================
+   [LATAR HALAMAN MENU]
+   Mengatur gambar background dan kerangka halaman.
+   ================================================== */
+
+.menu-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    background-image: url("../assets/images/background-menu.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+}
+
+
+/* ==================================================
+   [NAVIGASI POJOK KANAN ATAS]
+   Mengatur tombol musik, beranda, dan menu.
+   ================================================== */
+
+.top-right-nav {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 15px;
+
+    background: rgba(44, 62, 80, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+    z-index: 1000;
+}
+
+
+/* [IKON NAVIGASI] */
+
+.nav-icon {
+    background: none;
+    border: none;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    transition: transform 0.2s;
+}
+
+.nav-icon:hover {
+    transform: scale(1.2);
+}
+
+
+/* ==================================================
+   [JUDUL MENU]
+   Mengatur judul halaman pilihan aktivitas.
+   ================================================== */
+
+.menu-title {
+    width: 100%;
+    text-align: center;
+    margin: 12px 0 28px;
+    color: #004aad;
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: bold;
+}
+
+
+/* ==================================================
+   [AREA DAFTAR MENU]
+   Mengatur susunan kartu aktivitas.
+   ================================================== */
+
+.menu-grid {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin: 0 auto;
+}
+
+
+/* ==================================================
+   [KARTU MENU]
+   Mengatur bentuk dan transparansi kartu aktivitas.
+   ================================================== */
+
+.menu-item {
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+
+    background: rgba(255, 255, 255, 0.55);
+    border: 4px solid #004aad;
+    border-radius: 24px;
+    box-shadow: 0 7px 0 #003477;
+
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+
+/* [EFEK KARTU MENU] */
+
+.menu-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 11px 0 #003477;
+}
+
+.menu-item:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #003477;
+}
+
+
+/* ==================================================
+   [IKON MENU]
+   Mengatur ukuran ikon aktivitas.
+   ================================================== */
+
+.menu-icon {
+    font-size: 42px;
+    line-height: 1;
+}
+
+
+/* [NAMA MENU] */
+
+.menu-item-title {
+    color: #004aad;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+/* [KETERANGAN MENU] */
+
+.menu-item-description {
+    color: #526174;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+
+/* ==================================================
+   [KOTAK IDENTITAS SISWA]
+   Mengatur transparansi panel nama dan kelas.
+   ================================================== */
+
+.menu-container .panel {
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+
+/* ==================================================
+   [MENU YANG TERKUNCI]
+   Mengatur tampilan aktivitas yang belum terbuka.
+   ================================================== */
+
+.menu-item.locked {
+    opacity: 0.55;
+    cursor: not-allowed;
+    filter: grayscale(0.7);
+}
+
+.menu-item.locked:hover {
+    transform: none;
+    box-shadow: 0 7px 0 #003477;
+}
+
+
+/* ==================================================
+   [PENYESUAIAN TABLET]
+   Mengatur tampilan pada layar menengah.
+   ================================================== */
+
+@media (max-width: 900px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .menu-item {
+        min-height: 130px;
+    }
+}
+
+
+/* ==================================================
+   [PENYESUAIAN HP]
+   Mengatur ukuran elemen pada layar kecil.
+   ================================================== */
+
+@media (max-width: 600px) {
+    .menu-container {
+        padding: 16px;
+    }
+
+    .menu-title {
+        margin: 10px 0 20px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .menu-item {
+        min-height: 115px;
+        padding: 12px;
+        border-width: 3px;
+        border-radius: 18px;
+    }
+
+    .menu-icon {
+        font-size: 32px;
+    }
+
+    .menu-item-title {
+        font-size: 16px;
+    }
+
+    .menu-item-description {
+        font-size: 12px;
+    }
+
+    .top-right-nav {
+        top: 12px;
+        right: 12px;
+        gap: 10px;
+        padding: 7px 12px;
+    }
+
+    .nav-icon {
+        font-size: 22px;
+    }
+}
+/* ==================================================
+   [TOMBOL KEPALA MENU]
+   Menyusun tombol Beranda dan Petunjuk secara vertikal.
+   ================================================== */
+
+.menu-container .page-header {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 0;
+}
+
+.menu-header-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+/* ==================================================
+   [UKURAN TOMBOL KEPALA MENU]
+   Menyamakan lebar tombol Beranda, Petunjuk,
+   dan Tim Pengembang.
+   ================================================== */
+
+
+/* ==================================================
+   [UKURAN TOMBOL KEPALA MENU]
+   Menyamakan lebar tombol dan menjaga teks satu baris.
+   ================================================== */
+
+.menu-header-actions .btn {
+    width: 210px;
+    min-width: 210px;
+    justify-content: flex-start;
+    white-space: nowrap;
+}
+/* ==================================================
+   [TRANSPARANSI TOMBOL KEPALA MENU]
+   Membuat tombol Beranda, Petunjuk, dan Tim Pengembang
+   memiliki latar putih transparan 55%.
+   ================================================== */
+
+.menu-header-actions .btn {
+    background: rgba(149, 199, 170, 0.85);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+

@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tim Pengembang - SAKA PUTIK</title>
+
+    <!-- [CSS GLOBAL] -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- [CSS KHUSUS TIM PENGEMBANG] -->
+    <link rel="stylesheet" href="css/developers.css">
+</head>
+
+<body>
+
+    <!-- [MUSIK LATAR] -->
+    <audio id="bgMusic" loop>
+        <source src="assets/audio/music.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <!-- [CONTAINER TIM PENGEMBANG] -->
+    <main class="developers-container">
+
+
+        <!-- [NAVIGASI HALAMAN] -->
+        <div class="top-right-nav">
+
+            <button
+                class="nav-icon"
+                id="muteBtn"
+                type="button"
+                onclick="toggleMusic()">
+                🔊
+            </button>
+
+            <button
+                class="nav-icon"
+                type="button"
+                onclick="goHome()">
+                🏠
+            </button>
+
+            <button
+                class="nav-icon"
+                type="button"
+                onclick="goMenu()">
+                📋
+            </button>
+
+        </div>
+
+
+        <!-- [JUDUL HALAMAN] -->
+        <header class="developers-header">
+
+            <h1>TIM PENGEMBANG</h1>
+
+            <p>
+                Orang-orang di balik pengembangan
+                Game Edukasi SAKA PUTIK.
+            </p>
+
+        </header>
+
+
+        <!-- [DAFTAR PROFIL PENGEMBANG] -->
+        <section class="developers-grid">
+
+
+            <!-- [PROFIL TEGUH] -->
+            <article class="developer-card">
+
+                <div class="developer-photo">
+                    <img
+                        src="assets/images/teguh.png"
+                        alt="Foto Teguh">
+                </div>
+
+                <h2>Nama Teguh</h2>
+
+                <p>Peran dalam pengembangan</p>
+
+            </article>
+
+
+            <!-- [PROFIL SUARDIPA] -->
+            <article class="developer-card">
+
+                <div class="developer-photo">
+                    <img
+                        src="assets/images/suardipa.png"
+                        alt="Foto Suardipa">
+                </div>
+
+                <h2>Nama Suardipa</h2>
+
+                <p>Peran dalam pengembangan</p>
+
+            </article>
+
+
+            <!-- [PROFIL ARI] -->
+            <article class="developer-card">
+
+                <div class="developer-photo">
+                    <img
+                        src="assets/images/ari.png"
+                        alt="Foto Ari">
+                </div>
+
+                <h2>Nama Ari</h2>
+
+                <p>Peran dalam pengembangan</p>
+
+            </article>
+
+
+        </section>
+
+
+        <!-- [TOMBOL KEMBALI] -->
+        <footer class="developers-footer">
+
+            <button
+                class="btn btn-primary"
+                type="button"
+                onclick="goMenu()">
+                ← Kembali ke Menu
+            </button>
+
+        </footer>
+
+
+    </main>
+
+
+    <!-- [JAVASCRIPT] -->
+    <script src="js/navigation.js"></script>
+    <script src="js/audio.js"></script>
+
+</body>
+</html>

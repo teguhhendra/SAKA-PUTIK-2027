@@ -1,0 +1,39 @@
+
+/* ==================================================
+   [RESET DASAR]
+   Menyamakan perilaku elemen di seluruh halaman.
+   ================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* [PENGATURAN DASAR HALAMAN] */
+html {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+/* [PENGATURAN ELEMEN GAMBAR] */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* [PENGATURAN ELEMEN FORM] */
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}

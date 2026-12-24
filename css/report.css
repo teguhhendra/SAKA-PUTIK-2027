@@ -1,0 +1,169 @@
+
+/* ==================================================
+   [HALAMAN RAPOR SISWA]
+   Mengatur tampilan hasil dan perkembangan belajar.
+   ================================================== */
+
+
+/* [CONTAINER RAPOR] */
+.report-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+}
+
+
+/* [JUDUL RAPOR] */
+.report-title {
+    width: 100%;
+    text-align: center;
+    color: #004aad;
+    font-size: clamp(24px, 4vw, 36px);
+    margin: 12px 0 24px;
+}
+
+
+/* [IDENTITAS SISWA] */
+.report-student {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 3px solid #004aad;
+    border-radius: 18px;
+}
+
+
+/* [RINGKASAN HASIL] */
+.report-summary {
+    width: 100%;
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+
+/* [KARTU RINGKASAN] */
+.report-summary-card {
+    padding: 18px;
+    background: #ffffff;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.10);
+}
+
+
+/* [ANGKA RINGKASAN] */
+.report-summary-value {
+    display: block;
+    color: #004aad;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+
+/* [LABEL RINGKASAN] */
+.report-summary-label {
+    color: #526174;
+    font-size: 14px;
+}
+
+
+/* [DAFTAR HASIL AKTIVITAS] */
+.report-activities {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+/* [BARIS HASIL AKTIVITAS] */
+.report-activity-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    background: #ffffff;
+    border: 2px solid #d6e2f0;
+    border-radius: 14px;
+}
+
+
+/* [STATUS AKTIVITAS] */
+.report-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    background: #e8f0fe;
+    color: #004aad;
+}
+
+
+/* [AREA TOMBOL RAPOR] */
+.report-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+
+/* [PENYESUAIAN TABLET] */
+@media (max-width: 900px) {
+    .report-container {
+        padding: 18px;
+    }
+
+    .report-summary {
+        gap: 12px;
+    }
+}
+
+
+/* [PENYESUAIAN HP] */
+@media (max-width: 600px) {
+    .report-container {
+        padding: 12px;
+    }
+
+    .report-student {
+        padding: 14px;
+    }
+
+    .report-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .report-summary-card {
+        padding: 14px;
+    }
+
+    .report-summary-value {
+        font-size: 24px;
+    }
+
+    .report-activity-item {
+        padding: 12px;
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petunjuk - SAKA PUTIK</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/petunjuk.css">
+</head>
+
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="assets/audio/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- [HALAMAN PETUNJUK] -->
+    <main class="instructions-container landscape-game-content">
+
+        <!-- [NAVIGASI POJOK KANAN ATAS] -->
+        <div class="top-right-nav">
+            <button class="nav-icon" onclick="toggleMusic()">🔊</button>
+            <button class="nav-icon" onclick="goHome()">🏠</button>
+            <button class="nav-icon" onclick="goMenu()">📋</button>
+        </div>
+
+        <!-- [JUDUL PETUNJUK] -->
+        <header class="instructions-header">
+            <h1>PETUNJUK BERMAIN</h1>
+            <p>Pelajari petunjuk sebelum memulai permainan SAKA PUTIK</p>
+        </header>
+
+        <!-- [DAFTAR PETUNJUK] -->
+        <section class="instructions-grid">
+
+            <div class="instruction-card">
+                <h2>Petunjuk 1</h2>
+                <p>Isi petunjuk akan dilengkapi nanti.</p>
+            </div>
+
+            <div class="instruction-card">
+                <h2>Petunjuk 2</h2>
+                <p>Isi petunjuk akan dilengkapi nanti.</p>
+            </div>
+
+            <div class="instruction-card">
+                <h2>Petunjuk 3</h2>
+                <p>Isi petunjuk akan dilengkapi nanti.</p>
+            </div>
+
+            <div class="instruction-card">
+                <h2>Petunjuk 4</h2>
+                <p>Isi petunjuk akan dilengkapi nanti.</p>
+            </div>
+
+            <div class="instruction-card">
+                <h2>Petunjuk 5</h2>
+                <p>Isi petunjuk akan dilengkapi nanti.</p>
+            </div>
+
+            <div class="instruction-card">
+                <h2>Petunjuk 6</h2>
+                <p>Isi petunjuk akan dilengkapi nanti.</p>
+            </div>
+
+        </section>
+
+        <!-- [TOMBOL KEMBALI] -->
+        <footer class="instructions-footer">
+            <button class="btn" onclick="goMenu()">
+                KEMBALI KE MENU
+            </button>
+        </footer>
+
+    </main>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/audio.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Game 1 - SAKA PUTIK</title>
+
+    <!-- [CSS DASAR DAN TATA LETAK] -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- [CSS KHUSUS GAME] -->
+    <link rel="stylesheet" href="css/game.css">
+</head>
+
+<body>
+
+    <!-- [AUDIO PERMAINAN] -->
+    <audio id="bgMusic" loop>
+        <source src="assets/audio/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- [KONTAINER UTAMA GAME] -->
+    <main class="game-container-level">
+
+        <!-- [LAPISAN BACKGROUND] -->
+        <div class="game-background-overlay"></div>
+
+        <!-- [NAVIGASI POJOK KANAN ATAS] -->
+        <nav class="top-right-nav">
+
+            <button
+                class="nav-icon"
+                id="muteBtn"
+                type="button"
+                onclick="toggleMusic()"
+                title="Suara">
+                🔊
+            </button>
+
+            <button
+                class="nav-icon"
+                type="button"
+                onclick="location.href='index.html'"
+                title="Beranda">
+                🏠
+            </button>
+
+            <button
+                class="nav-icon"
+                type="button"
+                onclick="location.href='menu.html'"
+                title="Menu">
+                📋
+            </button>
+
+        </nav>
+
+        <!-- [TOMBOL MEMBUKA SIDEBAR] -->
+        <button
+            id="sidebarToggle"
+            class="sidebar-toggle"
+            type="button"
+            aria-label="Buka menu aktivitas"
+            title="Menu aktivitas">
+            ☰
+        </button>
+
+        <!-- [SIDEBAR AKTIVITAS] -->
+        <aside class="sidebar-level" id="gameSidebar">
+
+            <div class="header-level">
+                GAME 1
+            </div>
+
+            <div class="mission-list">
+
+                <button
+                    class="mission-item active"
+                    data-activity="1"
+                    type="button">
+                    <span class="mission-number">1</span>
+                    <span>AYO, MENGENALI POLA KARTU SAKA PUTIK!</span>
+                </button>
+
+                <button
+                    class="mission-item locked"
+                    data-activity="2"
+                    type="button"
+                    disabled>
+                    <span class="mission-number">🔒</span>
+                    <span>MARI BERMAIN PINDAH TITIK!</span>
+                </button>
+
+                <button
+                    class="mission-item locked"
+                    data-activity="3"
+                    type="button"
+                    disabled>
+                    <span class="mission-number">🔒</span>
+                    <span>COBA TEBAK NILAI KARTU!</span>
+                </button>
+
+                <button
+                    class="mission-item locked"
+                    data-activity="4"
+                    type="button"
+                    disabled>
+                    <span class="mission-number">🔒</span>
+                    <span>TEBAKLAH KARTU YANG SESUAI DENGAN NILAI!</span>
+                </button>
+
+            </div>
+
+            <!-- [TOMBOL HASIL BELAJAR] -->
+            <button
+                class="mission-item item-hasil-level"
+                id="btnHasilBelajar"
+                type="button">
+                📊 HASIL BELAJAR
+            </button>
+
+        </aside>
+
+        <!-- [AREA UTAMA PERMAINAN] -->
+        <section class="play-area" id="playArea">
+
+            <!-- [PENANDA LEVEL DAN AKTIVITAS] -->
+            <div class="top-indicator">
+                GAME 1 - LEVEL 1
+            </div>
+
+            <!-- [KONTEN AKTIVITAS] -->
+            <div class="game-content-box" id="game-content">
+
+                <div class="activity-placeholder">
+                    <h2>SELAMAT DATANG DI GAME 1!</h2>
+
+                    <p>
+                        Ayo kita mengenal pola kartu SAKA PUTIK!
+                    </p>
+
+                    <button
+                        class="btn-start-level"
+                        id="btnMulaiGame"
+                        type="button">
+                        MULAI BERMAIN
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- [KONTAINER POP-UP] -->
+        <div
+            class="game-popup-overlay"
+            id="gamePopup"
+            hidden>
+
+            <div class="game-popup-box">
+
+                <h2 id="popupTitle">INFORMASI</h2>
+
+                <p id="popupMessage">
+                    Pesan permainan akan ditampilkan di sini.
+                </p>
+
+                <div
+                    class="popup-buttons"
+                    id="popupButtons">
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- [JAVASCRIPT GAME] -->
+    
+<!-- [JAVASCRIPT GAME] -->
+<script src="js/navigation.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/card-pattern.js"></script>
+<script src="js/card-renderer.js"></script>
+<script src="js/game1.js"></script>
+
+
+</body>
+</html>

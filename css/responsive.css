@@ -1,0 +1,104 @@
+
+/* ==================================================
+   [RESPONSIVE GLOBAL]
+   Mengatur penyesuaian tampilan pada berbagai ukuran layar.
+   ================================================== */
+
+
+/* [TABLET DAN LAYAR MENENGAH] */
+@media (max-width: 900px) {
+    .page-header {
+        padding: 14px 18px;
+    }
+
+    .page-content {
+        padding: 16px 18px;
+    }
+
+    .content-section {
+        max-width: 100%;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+}
+
+
+/* [HP DAN LAYAR KECIL] */
+@media (max-width: 600px) {
+    .page-header {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .page-content {
+        padding: 12px;
+    }
+
+    .content-row {
+        gap: 12px;
+    }
+
+    .content-section {
+        margin-bottom: 16px;
+    }
+
+    .panel {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .info-card {
+        padding: 14px;
+    }
+
+    .btn {
+        padding: 11px 16px;
+        font-size: 14px;
+    }
+}
+
+
+/* [LAYAR HP LANDSCAPE] */
+@media (max-width: 900px) and (orientation: landscape) {
+    .page-container {
+        min-height: 100vh;
+        min-height: 100svh;
+    }
+
+    .page-header {
+        padding: 8px 14px;
+    }
+
+    .page-content {
+        padding: 10px 14px;
+    }
+}
+
+
+/* [PETUNJUK MEMUTAR HP] */
+.rotate-message {
+    display: none;
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+    body[data-landscape-only="true"] .rotate-message {
+        display: flex;
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 16px;
+        padding: 24px;
+        background: #004aad;
+        color: #ffffff;
+        text-align: center;
+    }
+
+    body[data-landscape-only="true"] .landscape-game-content {
+        display: none;
+    }
+}

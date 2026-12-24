@@ -1,0 +1,246 @@
+
+/* ==================================================
+   [HALAMAN AWAL]
+   Mempertahankan desain asli halaman masuk siswa.
+   ================================================== */
+
+/* [CONTAINER UTAMA] */
+.game-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    background-image: url("../assets/images/background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+
+    padding: 20px 16px 50px;
+}
+
+/* [KOTAK DIALOG UTAMA] */
+.login-card {
+    position: relative;
+    z-index: 10;
+
+    background: rgba(255, 255, 255, 0.98);
+
+    width: min(500px, 100%);
+    padding: 35px;
+
+    border-radius: 40px;
+    border: 8px solid #004aad;
+
+    text-align: center;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* [JUDUL KOTAK DIALOG] */
+.login-card h2 {
+    font-size: 32px;
+    color: #004aad;
+    margin-bottom: 10px;
+}
+
+/* [FORM IDENTITAS SISWA] */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 16px;
+
+    border-radius: 15px;
+    border: 3px solid #004aad;
+
+    font-size: 18px;
+    outline: none;
+}
+
+/* [TOMBOL MULAI] */
+.btn-action {
+    width: 100%;
+    padding: 18px;
+
+    background: #2dbb22;
+    color: white;
+
+    border: none;
+    border-radius: 20px;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    cursor: pointer;
+    box-shadow: 0 6px 0 #1a7f13;
+}
+
+/* [TOMBOL PROFIL DI BAWAH KOTAK] */
+.profile-link-bottom {
+    margin-top: 20px;
+
+    background: white;
+    padding: 10px 25px;
+
+    border-radius: 50px;
+    border: 3px solid #004aad;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* [MENYEMBUNYIKAN NAMA PEMBUAT DI POJOK] */
+.profile-link,
+.profile-btn,
+.author-name-top,
+#author-top {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* ==================================================
+   [RESPONSIF HALAMAN AWAL]
+   Penyesuaian kotak dialog untuk layar kecil.
+   ================================================== */
+
+@media (max-width: 600px) {
+    .game-container {
+        padding: 80px 14px 24px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 440px;
+        padding: 24px 18px;
+
+        border-width: 6px;
+        border-radius: 28px;
+    }
+
+    .login-card h2 {
+        font-size: clamp(24px, 6vw, 30px);
+    }
+
+    .login-form {
+        gap: 12px;
+    }
+
+    .login-form input {
+        padding: 14px;
+        font-size: 16px;
+    }
+
+    .btn-action {
+        padding: 15px;
+        font-size: 19px;
+    }
+
+    .profile-link-bottom {
+        margin-top: 14px;
+    }
+}
+
+/* [RESPONSIF LAYAR HP PENDEK] */
+@media (max-height: 500px) and (max-width: 900px) {
+    .game-container {
+        justify-content: center;
+        padding: 60px 14px 16px;
+    }
+
+    .login-card {
+        padding: 16px;
+        border-width: 5px;
+        border-radius: 22px;
+    }
+
+    .login-card h2 {
+        font-size: 23px;
+        margin-bottom: 6px;
+    }
+
+    .login-form {
+        gap: 8px;
+    }
+
+    .login-form input {
+        padding: 9px;
+    }
+
+    .btn-action {
+        padding: 10px;
+        font-size: 18px;
+    }
+}
+
+/* ==================================================
+   [NAVIGASI POJOK KANAN ATAS]
+   Mengatur posisi tombol musik, home, dan menu.
+   ================================================== */
+
+.top-right-nav {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 8px 15px;
+
+    background: rgba(44, 62, 80, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+    z-index: 1000;
+}
+
+/* [IKON NAVIGASI] */
+.nav-icon {
+    background: none;
+    border: none;
+
+    font-size: 24px;
+    line-height: 1;
+
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+
+    transition: transform 0.2s;
+}
+
+.nav-icon:hover {
+    transform: scale(1.2);
+}
+
+/* [NAVIGASI PADA HP] */
+@media (max-width: 600px) {
+    .top-right-nav {
+        top: 12px;
+        right: 12px;
+        gap: 10px;
+        padding: 7px 12px;
+    }
+
+    .nav-icon {
+        font-size: 22px;
+    }
+}

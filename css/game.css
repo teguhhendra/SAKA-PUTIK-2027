@@ -1,0 +1,1300 @@
+
+/* ==================================================
+   [HALAMAN PERMAINAN]
+   Mengatur kerangka tampilan aktivitas SAKA PUTIK.
+   Mengacu pada desain visual game versi lama.
+   ================================================== */
+
+
+/* ==================================================
+   [CONTAINER PERMAINAN]
+   ================================================== */
+
+.game-container-level {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 100vh;
+    display: flex;
+    overflow: hidden;
+
+    background-image: url("../assets/images/background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    font-family: Arial, sans-serif;
+}
+
+
+/* [LAPISAN BACKGROUND] */
+
+.game-background-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.50);
+    z-index: 0;
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   [NAVIGASI POJOK KANAN ATAS]
+   ================================================== */
+
+.game-container-level .top-right-nav {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    background: rgba(44, 62, 80, 0.60);
+    padding: 10px 16px;
+    border-radius: 12px;
+}
+
+.game-container-level .nav-icon {
+    background: none;
+    border: none;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    transition: transform 0.2s;
+}
+
+.game-container-level .nav-icon:hover {
+    transform: scale(1.2);
+}
+
+
+/* ==================================================
+   [SIDEBAR AKTIVITAS]
+   ================================================== */
+
+.sidebar-level {
+    position: relative;
+    z-index: 10;
+
+    width: 250px;
+    height: 100%;
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 20px 15px;
+
+    background: rgba(112, 151, 235, 0.95);
+    border-right: 5px solid #648af3;
+
+    transition: transform 0.3s ease;
+}
+
+
+
+/* [JUDUL SIDEBAR] */
+
+.header-level {
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+
+    padding: 15px 5px;
+    margin-bottom: 20px;
+
+    background: rgba(39, 19, 6, 0.55);
+    border-radius: 12px;
+}
+
+
+/* [DAFTAR AKTIVITAS] */
+
+.mission-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+/* [TOMBOL AKTIVITAS] */
+
+.mission-item {
+    width: 100%;
+    min-height: 62px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px;
+
+    background: #e67e22;
+    border: 3px solid white;
+    border-radius: 12px;
+
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: left;
+
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.20);
+}
+
+
+/* [NOMOR AKTIVITAS] */
+
+.mission-number {
+    min-width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: white;
+    border-radius: 50%;
+
+    color: #d35400;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+
+/* [AKTIVITAS TERPILIH] */
+
+.mission-item.active {
+    background: #27ae60;
+    border-color: #f1c40f;
+}
+
+
+/* [AKTIVITAS TERKUNCI] */
+
+.mission-item.locked {
+    background: #7f8c8d;
+    border-color: #bdc3c7;
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+
+/* [TOMBOL HASIL BELAJAR] */
+
+.item-hasil-level {
+    margin-top: auto;
+    background: #2980b9;
+    border-color: white;
+}
+
+
+/* [TOMBOL BUKA SIDEBAR] */
+
+
+
+.sidebar-toggle {
+    display: none;
+
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    z-index: 1100;
+
+    width: 38px;
+    height: 54px;
+
+    border: 2px solid white;
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+
+    background: #df7314;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+}
+/* [SIDEBAR TERSEMBUNYI] */
+
+.sidebar-level.sidebar-hidden {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    transform: translateX(-100%);
+}
+
+
+/* [TOMBOL SIDEBAR SAAT TERSEMBUNYI] */
+
+.sidebar-toggle.sidebar-toggle-visible {
+    display: block;
+}
+
+/* ==================================================
+   [AREA UTAMA PERMAINAN]
+   ================================================== */
+
+.play-area {
+    position: relative;
+    z-index: 1;
+
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 65px 25px 25px;
+}
+
+
+/* [PENANDA LEVEL DAN AKTIVITAS] */
+
+.top-indicator {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 10px 22px;
+
+    background: rgba(243, 96, 96, 0.7);
+    border: 2px solid white;
+    border-radius: 12px;
+
+    color: #2c3e50;
+    font-size: 18px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+/* [KONTEN AKTIVITAS] */
+
+.game-content-box {
+    width: min(100%, 1100px);
+    max-height: 100%;
+    overflow: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+
+/* [TAMPILAN PEMBUKA GAME] */
+
+.activity-placeholder {
+    width: min(100%, 700px);
+
+    padding: 35px 25px;
+
+    background: rgba(231, 157, 157, 0.65);
+    backdrop-filter: blur(4px);
+
+    border: 3px solid white;
+    border-radius: 20px;
+
+    text-align: center;
+    color: #2c3e50;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.activity-placeholder h2 {
+    margin-bottom: 18px;
+    font-size: 28px;
+}
+
+.activity-placeholder p {
+    margin-bottom: 25px;
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+
+/* [TOMBOL MULAI AKTIVITAS] */
+
+.btn-start-level {
+    padding: 14px 30px;
+
+    border: 3px solid white;
+    border-radius: 12px;
+
+    background: #27ae60;
+    color: white;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.20);
+}
+
+.btn-start-level:hover {
+    background: #219150;
+}
+
+
+/* ==================================================
+   [KARTU SAKA PUTIK]
+   Struktur kartu dua bagian.
+   ================================================== */
+
+.saka-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    background: #fff9c4;
+    border: 3px solid #1b5e20;
+    border-radius: 10px;
+
+    width: 180px;
+    flex-shrink: 0;
+}
+
+
+/* [BAGIAN KARTU] */
+
+.saka-card-half {
+    position: relative;
+    flex: 1;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    width: 100%;
+}
+
+
+/* [PEMISAH BAGIAN KARTU] */
+
+.saka-card-half + .saka-card-half {
+    border-top: 2px solid #1b5e20;
+}
+
+
+
+/* [TITIK PADA KARTU] */
+/* Ukuran titik mengikuti proporsi bagian kartu. */
+
+.saka-dot {
+    position: absolute;
+    width: 25%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: #2980b9;
+    transform: translate(-50%, -50%);
+}
+
+/* =========================================
+   TAMPILAN EKSPLORASI KARTU SAKA PUTIK
+========================================= */
+
+.exploration-container {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 10px 15px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-align: center;
+}
+
+
+.exploration-container h2 {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 12px 28px;
+    background: #183b2a;
+    color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.18);
+    font-size: clamp(20px, 2.5vw, 30px);
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: center;
+}
+
+
+/* Area kartu dan tombol panah */
+
+.exploration-card-area {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(15px, 4vw, 45px);
+}
+
+.exploration-card {
+    width: clamp(150px, 22vw, 220px);
+    flex-shrink: 0;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+}
+
+/* Tombol panah kiri dan kanan */
+
+.exploration-arrow {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: #1b5e20;
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.18);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.exploration-arrow:hover {
+    background: #2e7d32;
+    transform: scale(1.08);
+}
+
+.exploration-arrow:active {
+    transform: scale(0.95);
+}
+
+/* Keterangan nilai kartu */
+
+.exploration-value {
+    margin-top: -5px;
+    color: #1b5e20;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+/* Pilihan angka 1 sampai 10 */
+
+.exploration-number-list {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 2px;
+}
+
+.exploration-number {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #1b5e20;
+    border-radius: 10px;
+    background: #fff9c4;
+    color: #1b5e20;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.exploration-number:hover {
+    background: #c8e6c9;
+    transform: translateY(-3px);
+}
+
+/* Tombol angka yang sedang aktif */
+
+.exploration-number.active {
+    background: #1b5e20;
+    color: #ffffff;
+    border-color: #0d3d12;
+    transform: scale(1.12);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Pertahankan warna aktif saat tombol disentuh atau diarahkan */
+
+.exploration-number.active:hover {
+    background: #2e7d32;
+    color: #ffffff;
+    transform: scale(1.12);
+}
+
+/* Tombol melanjutkan aktivitas */
+
+#btnSiapAktivitas2 {
+    margin-top: 5px;
+    min-width: 220px;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 900px) {
+    .exploration-container {
+        gap: 14px;
+        padding: 8px 10px 15px;
+    }
+
+    .exploration-card {
+        width: 170px;
+    }
+
+    .exploration-arrow {
+        width: 48px;
+        height: 48px;
+        font-size: 28px;
+    }
+
+    .exploration-number-list {
+        gap: 8px;
+    }
+
+    .exploration-number {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE HP LANDSCAPE
+========================================= */
+
+@media (max-width: 600px) and (orientation: landscape) {
+    .exploration-container {
+        gap: 8px;
+        padding: 5px 8px 12px;
+    }
+
+    .exploration-container h2 {
+        font-size: 18px;
+    }
+
+    .exploration-card-area {
+        gap: 15px;
+    }
+
+    .exploration-card {
+        width: 115px;
+    }
+
+    .exploration-arrow {
+        width: 38px;
+        height: 38px;
+        font-size: 23px;
+    }
+
+    .exploration-value {
+        font-size: 16px;
+    }
+
+    .exploration-number-list {
+        gap: 6px;
+    }
+
+    .exploration-number {
+        width: 34px;
+        height: 34px;
+        border-radius: 7px;
+        font-size: 16px;
+    }
+
+    #btnSiapAktivitas2 {
+        min-width: 190px;
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+}
+
+/* ==================================================
+   [AREA DRAG AND DROP]
+   ================================================== */
+
+.drag-drop-area {
+    width: 100%;
+    max-width: 1000px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    touch-action: none;
+}
+
+
+/* [AREA TARGET DROP] */
+
+.drop-target {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 100px;
+    min-height: 100px;
+
+    border: 3px dashed #004aad;
+    border-radius: 12px;
+
+    background: rgba(232, 240, 254, 0.6);
+}
+
+
+/* ==================================================
+   [UMPAN BALIK JAWABAN]
+   ================================================== */
+
+.feedback-area {
+    width: 100%;
+    max-width: 800px;
+    min-height: 48px;
+
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+/* ==================================================
+   [AREA KONTROL PERMAINAN]
+   ================================================== */
+
+.game-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    padding: 12px;
+}
+
+
+/* ==================================================
+   [KONTAINER POP-UP]
+   ================================================== */
+
+.game-popup-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.game-popup-overlay[hidden] {
+    display: none;
+}
+
+
+/* [KOTAK POP-UP] */
+
+.game-popup-box {
+    width: min(100%, 500px);
+
+    padding: 28px;
+
+    background: white;
+    border: 4px solid #f39c12;
+    border-radius: 18px;
+
+    text-align: center;
+    color: #2c3e50;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.30);
+}
+
+.game-popup-box h2 {
+    margin-bottom: 15px;
+    color: #d35400;
+}
+
+.game-popup-box p {
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+
+/* [TOMBOL POP-UP] */
+
+.popup-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+
+/* ==================================================
+   [RESPONSIF - TABLET]
+   ================================================== */
+
+@media (max-width: 900px) {
+    .sidebar-level {
+        width: 220px;
+        padding: 15px 10px;
+    }
+
+    .mission-item {
+        font-size: 13px;
+        min-height: 55px;
+    }
+
+    .game-content-box {
+        padding: 14px;
+    }
+
+    .game-content-box .saka-card {
+        width: 150px;
+    }
+
+    .drag-drop-area,
+    .card-area {
+        gap: 14px;
+    }
+}
+
+
+/* ==================================================
+   [RESPONSIF - HP LANDSCAPE]
+   ================================================== */
+
+@media (max-width: 600px) and (orientation: landscape) {
+
+    .sidebar-level {
+        width: 190px;
+        padding: 10px 8px;
+    }
+
+    .header-level {
+        font-size: 19px;
+        padding: 9px 5px;
+        margin-bottom: 10px;
+    }
+
+    .mission-list {
+        gap: 7px;
+    }
+
+    .mission-item {
+        min-height: 45px;
+        padding: 6px;
+        font-size: 11px;
+        border-width: 2px;
+    }
+
+    .mission-number {
+        min-width: 24px;
+        height: 24px;
+        font-size: 12px;
+    }
+
+    .item-hasil-level {
+        font-size: 11px;
+    }
+
+    .game-container-level .top-right-nav {
+        top: 10px;
+        right: 10px;
+        gap: 12px;
+        padding: 7px 10px;
+    }
+
+    .game-container-level .nav-icon {
+        font-size: 20px;
+    }
+
+    .top-indicator {
+        top: 12px;
+        font-size: 14px;
+        padding: 7px 12px;
+    }
+
+    .play-area {
+        padding: 50px 10px 10px;
+    }
+
+    .activity-placeholder {
+        padding: 20px 15px;
+    }
+
+    .activity-placeholder h2 {
+        font-size: 20px;
+    }
+
+    .activity-placeholder p {
+        font-size: 15px;
+        margin-bottom: 15px;
+    }
+
+    .btn-start-level {
+        padding: 10px 20px;
+        font-size: 15px;
+    }
+
+    .game-content-box .saka-card {
+        width: 110px;
+    }
+
+    .feedback-area {
+        font-size: 16px;
+    }
+
+    .game-controls {
+        gap: 8px;
+        padding: 8px;
+    }
+}
+
+
+/* ==================================================
+   [RESPONSIF - HP PORTRAIT]
+   Menampilkan petunjuk untuk memutar perangkat.
+   ================================================== */
+
+@media (max-width: 600px) and (orientation: portrait) {
+
+    .game-container-level::after {
+        content: "Silakan putar HP ke posisi landscape untuk bermain SAKA PUTIK.";
+
+        position: absolute;
+        inset: 0;
+        z-index: 3000;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 30px;
+
+        background: #2c3e50;
+        color: white;
+
+        font-size: 20px;
+        font-weight: bold;
+        text-align: center;
+        line-height: 1.5;
+    }
+}
+
+/* ==================================================
+   PENYESUAIAN TAMPILAN SIDEBAR LEVEL 1
+   ================================================== */
+
+/* Latar sidebar */
+.sidebar-level {
+    width: 270px;
+    padding: 18px 14px;
+    background: rgba(255, 224, 178, 0.97);
+    border-right: 5px solid #e9a45b;
+    box-shadow: 3px 0 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Judul sidebar */
+.header-level {
+    flex-shrink: 0;
+    padding: 15px 8px;
+    margin-bottom: 15px;
+    background: #8d5524;
+    border-radius: 16px;
+    color: #ffffff;
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+/* Empat tombol aktivitas memenuhi ruang vertikal */
+.mission-list {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* Tampilan tombol aktivitas */
+.mission-item {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+
+    background: #f6bd60;
+    border: 3px solid #ffffff;
+    border-radius: 16px;
+
+    color: #593b20;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.35;
+    text-align: left;
+
+    box-shadow: 0 4px 7px rgba(100, 65, 20, 0.16);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Nomor aktivitas */
+.mission-number {
+    min-width: 38px;
+    height: 38px;
+    background: #ffffff;
+    color: #a65d19;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+/* Aktivitas yang sedang dipilih */
+.mission-item.active {
+    background: #78c99b;
+    border-color: #ffffff;
+    color: #174d2c;
+    box-shadow: 0 4px 9px rgba(30, 100, 55, 0.25);
+}
+
+/* Aktivitas yang belum terbuka */
+.mission-item.locked {
+    background: #ead9c5;
+    border-color: #ffffff;
+    color: #806c58;
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+/* Tombol hasil belajar */
+.item-hasil-level {
+    flex: 0 0 auto;
+    min-height: 62px;
+    margin-top: 14px;
+    background: #83b8df;
+    border-color: #ffffff;
+    color: #173e5b;
+    border-radius: 16px;
+}
+
+/* Ikon pembuka sidebar */
+.sidebar-toggle {
+    width: 44px;
+    height: 62px;
+    border: 2px solid #ffffff;
+    border-left: none;
+    border-radius: 0 14px 14px 0;
+    background: #e9a04b;
+    color: #ffffff;
+    font-size: 25px;
+    box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Penyesuaian tablet */
+@media (max-width: 900px) {
+    .sidebar-level {
+        width: 235px;
+        padding: 14px 10px;
+    }
+
+    .mission-item {
+        font-size: 13px;
+        padding: 9px;
+    }
+}
+
+/* Penyesuaian HP landscape */
+@media (max-width: 600px) and (orientation: landscape) {
+    .sidebar-level {
+        width: 190px;
+        padding: 9px 8px;
+    }
+
+    .mission-list {
+        gap: 7px;
+    }
+
+    .mission-item {
+        font-size: 11px;
+        padding: 6px;
+    }
+
+    .mission-number {
+        min-width: 27px;
+        height: 27px;
+        font-size: 13px;
+    }
+
+    .item-hasil-level {
+        min-height: 42px;
+        margin-top: 8px;
+    }
+}
+
+
+
+/* ==================================================
+   [AKTIVITAS 2 - TAMPILAN KARTU PINDAH TITIK]
+   Menggunakan bentuk dasar kartu SAKA PUTIK Level 1.
+   ================================================== */
+
+.a2-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 8px 12px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.a2-container > h2 {
+    margin: 0;
+}
+
+.a2-instruction-box {
+    width: min(100%, 760px);
+    box-sizing: border-box;
+    padding: 10px 16px;
+    border: 2px solid #d6a84f;
+    border-radius: 12px;
+    background: #fff9e8;
+    color: #59451e;
+    text-align: center;
+}
+
+.a2-instruction-box strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #7b5314;
+}
+
+.a2-instruction-box p {
+    margin: 0;
+    line-height: 1.45;
+}
+
+.a2-reference-area {
+    width: min(100%, 900px);
+    box-sizing: border-box;
+    margin: 2px auto 4px;
+}
+
+.a2-reference-area h3 {
+    margin: 0 0 6px;
+    color: #1b5e20;
+    font-size: 15px;
+}
+
+.a2-reference-list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    justify-items: center;
+    align-items: start;
+    gap: 6px;
+}
+
+.a2-reference-item {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.a2-reference-item > strong {
+    color: #1b5e20;
+    font-size: 13px;
+    line-height: 1;
+}
+
+.saka-card.a2-reference-card {
+    width: 46px;
+    border-width: 2px;
+    border-radius: 6px;
+    box-shadow: none;
+}
+
+.a2-reference-card .saka-card-half + .saka-card-half {
+    border-top-width: 1px;
+}
+
+.a2-card-game-area {
+    width: min(100%, 540px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    justify-items: center;
+    gap: 18px;
+    margin: 4px auto;
+}
+
+.a2-game-card {
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.a2-game-card h3 {
+    margin: 0 0 3px;
+    color: #1b5e20;
+    font-size: 17px;
+}
+
+.a2-game-card p {
+    margin: 0 0 5px;
+    color: #526174;
+    font-size: 13px;
+}
+
+.saka-card.a2-main-card {
+    width: 145px;
+    max-width: 100%;
+    margin: 0 auto;
+    box-shadow: 0 4px 9px rgba(0, 0, 0, 0.14);
+}
+
+.a2-main-card .saka-card-half {
+    flex: 1;
+}
+
+.a2-source-dot {
+    cursor: grab;
+}
+
+.a2-source-dot:active {
+    cursor: grabbing;
+}
+
+.a2-source-dot.sudah-dipindah {
+    opacity: 0.22;
+    cursor: default;
+}
+
+.a2-ghost-dot {
+    position: absolute;
+    width: 25%;
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box;
+    border: 2px dashed rgba(41, 128, 185, 0.75);
+    border-radius: 50%;
+    background: rgba(41, 128, 185, 0.10);
+    transform: translate(-50%, -50%);
+}
+
+.a2-ghost-dot.terisi {
+    border: 2px solid #2980b9;
+    background: #2980b9;
+}
+
+.a2-status-box {
+    width: min(100%, 540px);
+    box-sizing: border-box;
+    margin: 2px auto 0;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f1f5f9;
+    text-align: center;
+}
+
+.a2-status-box p {
+    margin: 3px 0;
+    line-height: 1.4;
+}
+
+.a2-progress-text {
+    color: #1b5e20;
+}
+
+.a2-next-button {
+    display: none;
+    margin: 2px auto 0;
+    padding: 10px 22px;
+    border: 0;
+    border-radius: 9px;
+    background: #1b5e20;
+    color: #ffffff;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.a2-next-button:hover {
+    background: #2e7d32;
+}
+
+@media (max-width: 760px) {
+    .a2-reference-list {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        row-gap: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .a2-container {
+        padding-right: 6px;
+        padding-left: 6px;
+        gap: 9px;
+    }
+
+    .a2-card-game-area {
+        gap: 8px;
+    }
+
+    .saka-card.a2-main-card {
+        width: 125px;
+    }
+
+    .saka-card.a2-reference-card {
+        width: 42px;
+    }
+
+    .a2-instruction-box {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .a2-game-card h3 {
+        font-size: 15px;
+    }
+
+    .a2-game-card p {
+        font-size: 12px;
+    }
+}

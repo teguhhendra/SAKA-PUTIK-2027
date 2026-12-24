@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <!-- [PENGATURAN DASAR HALAMAN] -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Selamat Datang - SAKA PUTIK</title>
+
+    <!-- [PEMANGGILAN CSS] -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+
+<body>
+
+    <!-- [MUSIK LATAR] -->
+    <audio id="bgMusic" loop>
+        <source src="assets/audio/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- [KONTAINER UTAMA HALAMAN AWAL] -->
+    <main class="game-container">
+
+        <!-- [NAVIGASI POJOK KANAN ATAS] -->
+        <nav class="top-right-nav">
+
+            <button class="nav-icon"
+                    id="muteBtn"
+                    type="button"
+                    aria-label="Nyalakan atau matikan musik"
+                    onclick="toggleMusic()">
+                🔊
+            </button>
+
+            <button class="nav-icon"
+                    type="button"
+                    aria-label="Halaman awal"
+                    onclick="location.href='index.html'">
+                🏠
+            </button>
+
+            <button class="nav-icon"
+                    type="button"
+                    aria-label="Menu utama"
+                    onclick="location.href='menu.html'">
+                📋
+            </button>
+
+        </nav>
+
+        <!-- [KARTU IDENTITAS SISWA] -->
+        <section class="login-card">
+
+            <h2>Selamat Datang!</h2>
+
+            <p>Ayo isi namamu dulu...</p>
+
+            <div class="login-form">
+
+                <input
+                    type="text"
+                    id="inputNama"
+                    placeholder="Nama Lengkap"
+                    autocomplete="name"
+                >
+
+                <input
+                    type="text"
+                    id="inputKelas"
+                    placeholder="Kelas"
+                >
+                <input
+                    type="number"
+                    id="nomorAbsen"
+                    placeholder="Nomor absen"
+                    min="1"
+                    required>
+
+                <button
+                    class="btn-action"
+                    type="button"
+                    onclick="simpanDanMulai()">
+                    MULAI
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- [PEMANGGILAN JAVASCRIPT] -->
+    <script src="js/audio.js" defer></script>
+    <script src="js/progress.js" defer></script>
+    <script src="js/session.js" defer></script>
+    <script src="js/app.js" defer></script>
+
+</body>
+</html>

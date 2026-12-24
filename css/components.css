@@ -1,0 +1,122 @@
+
+/* ==================================================
+   [KOMPONEN VISUAL UMUM]
+   Mengatur komponen yang dapat digunakan berulang
+   pada berbagai halaman SAKA PUTIK.
+   ================================================== */
+
+
+/* [PANEL UMUM] */
+.panel {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+
+/* [KARTU INFORMASI] */
+.info-card {
+    background: #ffffff;
+    border: 3px solid #004aad;
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.10);
+}
+
+
+/* [TOMBOL UMUM] */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+
+/* [TOMBOL UTAMA] */
+.btn-primary {
+    background: #004aad;
+    color: #ffffff;
+    box-shadow: 0 4px 0 #003477;
+}
+
+
+/* [TOMBOL SEKUNDER] */
+.btn-secondary {
+    background: #e8f0fe;
+    color: #004aad;
+    border: 2px solid #004aad;
+}
+
+
+/* [TOMBOL SUKSES] */
+.btn-success {
+    background: #2dbb22;
+    color: #ffffff;
+    box-shadow: 0 4px 0 #1a7f13;
+}
+
+
+/* [TOMBOL NONAKTIF] */
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* [EFEK TOMBOL] */
+.btn:not(:disabled):hover {
+    transform: translateY(-2px);
+}
+
+.btn:not(:disabled):active {
+    transform: translateY(2px);
+}
+
+
+/* [LABEL DAN BADGE] */
+.label {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #e8f0fe;
+    color: #004aad;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* [INPUT UMUM] */
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #b8c9df;
+    border-radius: 12px;
+    outline: none;
+    background: #ffffff;
+}
+
+
+/* [FOKUS INPUT] */
+.form-control:focus {
+    border-color: #004aad;
+    box-shadow: 0 0 0 3px rgba(0, 74, 173, 0.12);
+}
+
+
+/* [TEKS BANTUAN] */
+.helper-text {
+    color: #526174;
+    font-size: 14px;
+    line-height: 1.5;
+}

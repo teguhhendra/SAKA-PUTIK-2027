@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Menu Utama - SAKA PUTIK</title>
+
+    <!-- ==================================================
+         [CSS GLOBAL]
+         Memuat pengaturan dasar seluruh halaman.
+         ================================================== -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- [CSS KHUSUS MENU] -->
+    <link rel="stylesheet" href="css/menu.css">
+</head>
+
+<body>
+
+    <!-- ==================================================
+         [MUSIK LATAR]
+         Menyediakan musik yang dapat diaktifkan atau dimatikan.
+         ================================================== -->
+    <audio id="bgMusic" loop>
+        <source src="assets/audio/music.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <!-- ==================================================
+         [CONTAINER MENU UTAMA]
+         Membungkus seluruh tampilan halaman menu.
+         ================================================== -->
+    <main class="menu-container landscape-game-content">
+
+
+        <!-- ==================================================
+             [NAVIGASI POJOK KANAN ATAS]
+             Tombol musik, beranda, dan menu.
+             ================================================== -->
+        <div class="top-right-nav">
+
+            <button
+                class="nav-icon"
+                id="muteBtn"
+                type="button"
+                onclick="toggleMusic()"
+                aria-label="Aktifkan atau matikan musik">
+                🔊
+            </button>
+
+            <button
+                class="nav-icon"
+                type="button"
+                onclick="goHome()"
+                aria-label="Kembali ke halaman awal">
+                🏠
+            </button>
+
+            <button
+                class="nav-icon"
+                type="button"
+                onclick="goMenu()"
+                aria-label="Kembali ke menu utama">
+                📋
+            </button>
+
+        </div>
+
+
+        <!-- ==================================================
+             [KEPALA MENU]
+             Tombol akses beranda dan petunjuk.
+             ================================================== -->
+
+<!-- [KEPALA MENU] -->
+<header class="page-header">
+
+    <div class="menu-header-actions">
+
+        <button
+            class="btn btn-secondary"
+            type="button"
+            onclick="goHome()">
+            🏠 Beranda
+        </button>
+
+        <button
+            class="btn btn-secondary"
+            type="button"
+            onclick="goInstructions()">
+            📖 Petunjuk
+        </button>
+
+        <button
+            class="btn btn-secondary"
+            type="button"
+            onclick="goDevelopers()">
+            👥 Tim Pengembang
+        </button>
+
+    </div>
+
+</header>
+
+
+
+        <!-- ==================================================
+             [IDENTITAS SISWA]
+             Menampilkan nama dan kelas siswa.
+             ================================================== -->
+        <section class="content-section">
+
+            <div class="panel">
+
+                <h2 id="namaSiswaMenu">
+                    Selamat datang!
+                </h2>
+
+                <p id="kelasSiswaMenu">
+                    Kelas: -
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             [JUDUL MENU]
+             Menampilkan judul pilihan aktivitas.
+             ================================================== -->
+        <h1 class="menu-title">
+            PILIH AKTIVITAS
+        </h1>
+
+
+        <!-- ==================================================
+             [DAFTAR AKTIVITAS]
+             Menampilkan enam aktivitas SAKA PUTIK.
+             ================================================== -->
+        <section class="menu-grid">
+
+
+            <!-- [AKTIVITAS 1] -->
+            <button
+                class="menu-item"
+                type="button"
+                onclick="goGame(1)">
+
+                <span class="menu-icon">🔵</span>
+
+                <span class="menu-item-title">
+                    Aktivitas 1
+                </span>
+
+                <span class="menu-item-description">
+                    Mengenal pola titik
+                </span>
+
+            </button>
+
+
+            <!-- [AKTIVITAS 2] -->
+            <button
+                class="menu-item"
+                type="button"
+                onclick="goGame(2)">
+
+                <span class="menu-icon">🃏</span>
+
+                <span class="menu-item-title">
+                    Aktivitas 2
+                </span>
+
+                <span class="menu-item-description">
+                    Mengenal kartu SAKA PUTIK
+                </span>
+
+            </button>
+
+
+            <!-- [AKTIVITAS 3] -->
+            <button
+                class="menu-item"
+                type="button"
+                onclick="goGame(3)">
+
+                <span class="menu-icon">🧩</span>
+
+                <span class="menu-item-title">
+                    Aktivitas 3
+                </span>
+
+                <span class="menu-item-description">
+                    Menyusun titik
+                </span>
+
+            </button>
+
+
+            <!-- [AKTIVITAS 4] -->
+            <button
+                class="menu-item"
+                type="button"
+                onclick="goGame(4)">
+
+                <span class="menu-icon">🔢</span>
+
+                <span class="menu-item-title">
+                    Aktivitas 4
+                </span>
+
+                <span class="menu-item-description">
+                    Mengenal nilai bilangan
+                </span>
+
+            </button>
+
+
+            <!-- [AKTIVITAS 5] -->
+            <button
+                class="menu-item"
+                type="button"
+                onclick="goGame(5)">
+
+                <span class="menu-icon">➕</span>
+
+                <span class="menu-item-title">
+                    Aktivitas 5
+                </span>
+
+                <span class="menu-item-description">
+                    Latihan penjumlahan
+                </span>
+
+            </button>
+
+
+            <!-- [AKTIVITAS 6] -->
+            <button
+                class="menu-item"
+                type="button"
+                onclick="goGame(6)">
+
+                <span class="menu-icon">📊</span>
+
+                <span class="menu-item-title">
+                    Aktivitas 6
+                </span>
+
+                <span class="menu-item-description">
+                    Tantangan penjumlahan
+                </span>
+
+            </button>
+
+
+        </section>
+
+
+        <!-- ==================================================
+             [TOMBOL RAPOR]
+             Mengarahkan siswa ke halaman hasil belajar.
+             ================================================== -->
+        <footer class="page-footer">
+
+            <button
+                class="btn btn-success"
+                type="button"
+                onclick="goReport()">
+
+                📋 Lihat Rapor Saya
+
+            </button>
+
+        </footer>
+
+
+    </main>
+
+
+    <!-- ==================================================
+         [JAVASCRIPT]
+         Memuat fungsi navigasi, musik, dan identitas siswa.
+         ================================================== -->
+
+    <script src="js/navigation.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/audio.js"></script>
+    
+
+    <script>
+        /* [MENAMPILKAN IDENTITAS SISWA] */
+
+        const nama = localStorage.getItem("namaSiswa") || "Siswa";
+        const kelas = localStorage.getItem("kelasSiswa") || "-";
+
+        document.getElementById("namaSiswaMenu").textContent =
+            "Selamat datang, " + nama + "!";
+
+        document.getElementById("kelasSiswaMenu").textContent =
+            "Kelas: " + kelas;
+
+    </script>
+
+</body>
+</html>

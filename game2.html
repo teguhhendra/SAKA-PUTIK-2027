@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 2 - SAKA PUTIK</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/game.css">
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="assets/audio/music.mp3" type="audio/mpeg">
+</audio>
+
+<main class="game-container-level">
+
+    <div class="game-background-overlay"></div>
+
+    <!-- Navigasi bagian atas -->
+    <nav class="top-right-nav">
+        <button class="nav-icon" id="muteBtn" type="button"
+            onclick="toggleMusic()" title="Suara">🔊</button>
+
+        <button class="nav-icon" type="button"
+            onclick="goHome()" title="Beranda">🏠</button>
+
+        <button class="nav-icon" type="button"
+            onclick="goMenu()" title="Menu">📋</button>
+    </nav>
+
+    <!-- Tombol untuk membuka sidebar -->
+    <button
+        id="sidebarToggle"
+        class="sidebar-toggle"
+        type="button"
+        aria-label="Buka menu level"
+        title="Menu level">
+        ☰
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar-level" id="gameSidebar">
+
+        <div class="header-level">LEVEL 2</div>
+
+        <div class="mission-list">
+
+            <button class="mission-item level-menu-item active"
+                data-menu="mencoba" type="button">
+                <span class="mission-number">💡</span>
+                <span>AYO MENCOBA</span>
+            </button>
+
+            <button class="mission-item level-menu-item"
+                data-menu="berlatih" type="button">
+                <span class="mission-number">📖</span>
+                <span>MARI BERLATIH</span>
+            </button>
+
+            <button class="mission-item level-menu-item"
+                data-menu="tantangan" type="button">
+                <span class="mission-number">🏆</span>
+                <span>SELESAIKAN TANTANGAN</span>
+            </button>
+
+            <button class="mission-item level-menu-item"
+                data-menu="hasil" type="button">
+                <span class="mission-number">📊</span>
+                <span>HASIL BELAJAR</span>
+            </button>
+
+        </div>
+    </aside>
+
+    <!-- Area permainan -->
+    <section class="play-area" id="playArea">
+
+        <div class="top-indicator" id="levelIndicator">
+            GAME - LEVEL 2
+        </div>
+
+        <div class="game-content-box" id="game-content">
+
+            <div class="activity-placeholder">
+                <h2>AYO MENCOBA!</h2>
+                <p>
+                    Selamat datang di Level 2 SAKA PUTIK.
+                    Ayo mulai kegiatan belajar!
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="js/navigation.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/level-page.js"></script>
+
+
+</body>
+</html>
